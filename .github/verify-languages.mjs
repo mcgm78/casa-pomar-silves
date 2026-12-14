@@ -24,12 +24,12 @@ for (const [language,[htmlLanguage,file,suffix]] of Object.entries(versions)) {
   assert(page.includes(`hreflang="${language}" aria-current="page"`));
   expected[language].forEach(text=>assert(page.includes(text),`Missing ${language} text: ${text}`));
   assert(!page.includes('photo-download') && !page.includes('images/original/'));
-  assert(page.includes('<s>840 000 €</s>') && page.includes('780 000'));
+  assert(page.includes('<s>780 000 €</s>') && page.includes('550 000'));
   assert(page.includes('Julio Miranda') && page.includes('jmiranda@t-online.de'));
   const json = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(json.url,base+suffix);
   assert.equal(json.inLanguage,htmlLanguage);
-  assert.equal(json.offers.price,780000);
+  assert.equal(json.offers.price,550000);
   assert.equal(json.offers.itemOffered.numberOfBedrooms,6);
   const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size);
@@ -64,4 +64,4 @@ for (const [language,[htmlLanguage,file,suffix]] of Object.entries(versions)) {
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 assert.equal([...sitemap.matchAll(/<url>/g)].length,4);
 assert.equal([...sitemap.matchAll(/<image:image>/g)].length,200);
-console.log(JSON.stringify({languages:['pt','en','de','fr'],pages:4,photosPerLanguage:50,tourScenesPerLanguage:23,price:780000,contacts:'preserved',result:'passed'}));
+console.log(JSON.stringify({languages:['pt','en','de','fr'],pages:4,photosPerLanguage:50,tourScenesPerLanguage:23,price:550000,contacts:'preserved',result:'passed'}));

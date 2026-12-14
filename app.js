@@ -25,7 +25,7 @@
   });
 
   const whatsappUrl = message => `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
-  const defaultMessage = t('Olá! Tenho interesse na moradia T6 em Poço Barreto, Silves, anunciada por 780 000 €. Gostaria de receber mais informações.');
+  const defaultMessage = t('Olá! Tenho interesse na moradia T6 em Poço Barreto, Silves, anunciada por 550 000 €. Gostaria de receber mais informações.');
   document.querySelectorAll('[data-whatsapp]').forEach(link => {
     link.href = whatsappUrl(link.dataset.intent || defaultMessage);
   });
@@ -166,7 +166,7 @@
   document.getElementById('share-property').addEventListener('click', async () => {
     const url = document.querySelector('link[rel="canonical"]').href;
     if (navigator.share) {
-      try { await navigator.share({title:t('Moradia T6 em Silves · Casa do Pomar'),text:t('780 000 € · 6 quartos · terreno de 12 240 m²'),url}); return; }
+      try { await navigator.share({title:t('Moradia T6 em Silves · Casa do Pomar'),text:t('550 000 € · 6 quartos · terreno de 12 240 m²'),url}); return; }
       catch (error) { if (error.name === 'AbortError') return; }
     }
     try { await navigator.clipboard.writeText(url); toast(t('Ligação copiada. Pode partilhá-la.')); }
@@ -177,7 +177,7 @@
     const name = document.getElementById('visitor-name').value.trim();
     const interest = document.getElementById('visitor-interest').value;
     const message = document.getElementById('visitor-message').value.trim();
-    const text = [t('Olá!') + (name ? ' ' + t('O meu nome é {name}.',{name}) : ''),t('{interest} sobre a moradia T6 em Poço Barreto, Silves (780 000 €).',{interest}),message].filter(Boolean).join('\n\n');
+    const text = [t('Olá!') + (name ? ' ' + t('O meu nome é {name}.',{name}) : ''),t('{interest} sobre a moradia T6 em Poço Barreto, Silves (550 000 €).',{interest}),message].filter(Boolean).join('\n\n');
     window.open(whatsappUrl(text), '_blank', 'noopener,noreferrer');
   });
 
